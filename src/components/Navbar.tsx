@@ -23,7 +23,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#home" aria-label="InkredTech home">
+        <a href="/#home" aria-label="InkredTech home">
           <Logo />
         </a>
 
@@ -38,7 +38,7 @@ export default function Navbar() {
         </ul>
 
         <a
-          href="#contact"
+          href="/#contact"
           className="hidden rounded-full bg-brand-400 px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-brand-300 md:inline-block"
         >
           Get a quote
@@ -71,7 +71,7 @@ export default function Navbar() {
             ))}
           </ul>
           <a
-            href="#contact"
+            href="/#contact"
             onClick={() => setOpen(false)}
             className="block rounded-full bg-brand-400 px-5 py-3 text-center font-semibold text-ink-950"
           >

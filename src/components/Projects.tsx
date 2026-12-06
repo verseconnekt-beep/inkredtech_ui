@@ -10,10 +10,10 @@ export default function Projects() {
           light
           eyebrow="Our work"
           title="Products we've built and run"
-          text="Real platforms serving schools, churches and lenders every day."
+          text="Real platforms serving schools, churches, lenders and small businesses every day."
         />
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-3">
+        <div className="mt-16 grid gap-8 md:grid-cols-2">
           {projects.map((p) => (
             <ProjectCard key={p.name} project={p} />
           ))}
@@ -54,11 +54,10 @@ function ProjectCard({ project: p }: { project: Project }) {
         </ul>
         <a
           href={p.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(p.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
           className="mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold text-brand-400 transition group-hover:text-brand-300"
         >
-          Visit {p.name} <ArrowUpRight className="size-4" />
+          {p.internal ? "Learn more about" : "Visit"} {p.name} <ArrowUpRight className="size-4" />
         </a>
       </div>
     </article>

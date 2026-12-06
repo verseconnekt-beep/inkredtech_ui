@@ -16,7 +16,7 @@ export default function Footer() {
         <div>
           <FooterCol
             title="Products"
-            links={projects.map((p) => ({ label: p.name, href: p.url, external: true }))}
+            links={projects.map((p) => ({ label: p.name, href: p.url, external: !p.internal }))}
           />
           <div className="mt-6 space-y-1 text-sm">
             <a href={company.phoneHref} className="block hover:text-white">
@@ -30,9 +30,19 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-4 py-6 text-sm sm:px-6 lg:px-8">
-          © {new Date().getFullYear()} {company.legalName}. All rights reserved.
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-4 py-6 text-sm sm:px-6 lg:px-8">
+          <p>
+            © {new Date().getFullYear()} {company.legalName}. All rights reserved.
+          </p>
+          <p className="flex gap-4">
+            <a href="/daftari/privacy" className="hover:text-white">
+              Daftari Privacy
+            </a>
+            <a href="/daftari/terms" className="hover:text-white">
+              Daftari Terms
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

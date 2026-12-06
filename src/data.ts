@@ -21,11 +21,11 @@ export const company = {
 };
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "Services", href: "/#services" },
+  { label: "Projects", href: "/#projects" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export type Service = {
@@ -102,9 +102,22 @@ export type Project = {
   tags: string[];
   accent: string;
   features: string[];
+  /** A page on this site rather than an outside link. */
+  internal?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    name: "Daftari",
+    tagline: "M-Pesa bookkeeping for small businesses",
+    description:
+      "An Android app that turns M-Pesa messages into clean books: sales, expenses, debts, stock and reports, kept on your phone.",
+    url: "/daftari",
+    internal: true,
+    tags: ["Fintech", "Android"],
+    accent: "from-violet-500 to-purple-700",
+    features: ["Reads M-Pesa SMS", "Works offline", "Debts & stock", "Google Drive backup"],
+  },
   {
     name: "ShuleSoft",
     tagline: "School management made simple",
@@ -145,7 +158,7 @@ export const processSteps = [
 ];
 
 export const stats = [
-  { value: "3+", label: "SaaS products live" },
+  { value: "4", label: "Products built" },
   { value: "8", label: "Core service areas" },
   { value: "1 day", label: "Response to enquiries" },
   { value: "100%", label: "Kenyan owned" },
